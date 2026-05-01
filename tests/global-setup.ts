@@ -13,7 +13,7 @@ export const AUTH_DIR = resolve(__dirname, '.auth');
 export const AUTH_FILE = resolve(AUTH_DIR, 'admin.json');
 const MAX_WAIT_MS = 180_000;
 const POLL_INTERVAL_MS = 3_000;
-const ENV = { ...process.env, CLICKHOUSE_PASSWORD: 'test-clickhouse-password-2026' };
+const ENV = { ...process.env, CLICKHOUSE_PASSWORD: 'test-clickhouse-password-2026', COMPOSE_PROFILES: 'clickhouse' };
 
 async function waitForHealth(): Promise<void> {
   const start = Date.now();
@@ -102,7 +102,7 @@ export default async function globalSetup() {
   ], {
     stdio: 'inherit',
     cwd: process.cwd(),
-    env: { ...process.env, CLICKHOUSE_PASSWORD: 'test-clickhouse-password-2026' },
+    env: ENV,
   });
 
   console.log('[global-setup] Containers up. Waiting for /api/health...');
